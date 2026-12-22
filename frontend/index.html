@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookmyPackers — Lead Distribution</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>🚚 BookmyPackers</h1>
+  <p>One lead → up to 5 verified vendors → compare quotes</p>
+  <nav>
+    <button data-tab="customer" class="tab active">Get Quotes</button>
+    <button data-tab="vendor" class="tab">Vendor Dashboard</button>
+    <button data-tab="admin" class="tab">Admin Panel</button>
+    <button data-tab="account" class="tab">Login / Register</button>
+  </nav>
+  <p id="whoami"></p>
+</header>
+<section class="how">
+  <div><b>1 · Submit</b><span>One validated moving lead</span></div>
+  <div><b>2 · Match</b><span>City-matched, capacity-checked vendors</span></div>
+  <div><b>3 · Distribute</b><span>Round-robin to 3–5 vendors, duplicates blocked</span></div>
+  <div><b>4 · Compare</b><span>Vendors quote, customer picks the best</span></div>
+</section>
+<main>
+<section id="tab-customer" class="panel active">
+  <h2>Request moving quotes</h2>
+  <form id="lead-form" novalidate>
+    <label>Full name <input name="name" required minlength="3" placeholder="Your name"></label>
+    <label>Mobile (10-digit) <input name="phone" required pattern="[6-9][0-9]{9}" placeholder="9876543210"></label>
+    <label>Email <input name="email" type="email" required placeholder="you@example.com"></label>
+    <label>From city <input name="from_city" required placeholder="Bengaluru" list="cities"></label>
+    <label>To city <input name="to_city" required placeholder="Pune" list="cities"></label>
+    <datalist id="cities"><option>Bengaluru</option><option>Delhi</option><option>Mumbai</option><option>Hyderabad</option><option>Pune</option><option>Chennai</option></datalist>
+    <label>Move date <input name="move_date" type="date" required></label>
+    <label>Home size <select name="home_size"><option>1BHK</option><option selected>2BHK</option><option>3BHK</option><option>4BHK+</option><option>Office</option><option>Vehicle</option><option>Few Items</option></select></label>
+    <label>Services needed <input name="services" placeholder="packing, transport, storage"></label>
+    <button type="submit">Get free quotes</button>
+    <p class="msg" id="lead-msg"></p>
+  </form>
+  <h3>My leads &amp; quotes (login as customer)</h3>
+  <button id="load-my-leads">Load my leads</button>
+  <div id="my-leads"></div>
+</section>
+<section id="tab-vendor" class="panel">
+  <h2>Vendor dashboard</h2>
+  <p>Login as a vendor (demo: vendor1@demo.com / vendor123), then load assignments.</p>
+  <button id="load-assignments">Load my assignments</button>
+  <p class="msg" id="vendor-msg"></p>
+  <div id="assignments"></div>
+</section>
+<section id="tab-admin" class="panel">
+  <h2>Admin panel</h2>
+  <p>Login as admin (demo: admin@bookmypackers.demo / admin123).</p>
+  <div class="filters">
+    <input id="f-city" placeholder="Filter by from-city">
+    <select id="f-status"><option value="">Any status</option><option>new</option><option>assigned</option><option>quoted</option><option>booked</option><option>completed</option><option>cancelled</option></select>
+    <input id="f-date" type="date">
+    <button id="load-admin">Load leads</button>
+    <button id="load-stats">Load stats</button>
+  </div>
+  <div id="stats" class="stats"></div>
+  <div id="admin-leads"></div>
+</section>
+<section id="tab-account" class="panel">
+  <h2>Login</h2>
+  <p>Demo quick-login (demo accounts only):
+    <button type="button" data-demo="customer@demo.com|customer123">Customer</button>
+    <button type="button" data-demo="vendor1@demo.com|vendor123">Vendor</button>
+    <button type="button" data-demo="admin@bookmypackers.demo|admin123">Admin</button>
+  </p>
+  <form id="login-form">
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button>Login</button><button type="button" id="logout">Logout</button>
+    <p class="msg" id="login-msg"></p>
+  </form>
+  <h2>Register</h2>
+  <form id="register-form">
+    <label>Name <input name="name" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Phone <input name="phone"></label>
+    <label>Password <input name="password" type="password" required minlength="6"></label>
+    <label>Role <select name="role" id="reg-role"><option value="customer">Customer</option><option value="vendor">Vendor</option></select></label>
+    <div id="vendor-fields" hidden>
+      <label>Company <input name="company"></label>
+      <label>Base city <input name="city"></label>
+      <label>Service areas (comma separated) <input name="service_areas"></label>
+    </div>
+    <button>Register</button>
+    <p class="msg" id="register-msg"></p>
+  </form>
+  <h3>Notifications</h3>
+  <button id="load-notifications">Load notifications</button>
+  <ul id="notifications"></ul>
+</section>
+</main>
+<footer>Built by <b>K N Nivedh Bhat</b> · M.Tech by Research (DSAI), IIIT Dharwad ·
+  <a href="https://github.com/Knnivedh">github.com/Knnivedh</a> ·
+  FastAPI + SQLite · <a href="/docs">API docs</a></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

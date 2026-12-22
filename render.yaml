@@ -1,0 +1,12 @@
+# Render Blueprint (free web service tier; requires your own Render account).
+# SQLite is ephemeral on the free tier - demo data reseeds on restart.
+services:
+  - type: web
+    name: bookmypackers-lead-distribution
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    envVars:
+      - key: BMP_DB
+        value: /tmp/bookmypackers.db

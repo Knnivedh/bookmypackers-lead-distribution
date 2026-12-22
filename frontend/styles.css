@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f5f7fb;color:#1c2430}
+header{background:#123a6d;color:#fff;padding:20px;text-align:center}
+header h1{margin:0}nav{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tab{background:#ffffff22;color:#fff;border:1px solid #ffffff55;padding:8px 14px;border-radius:20px;cursor:pointer}
+.tab.active{background:#ffb020;color:#123a6d;font-weight:700}
+main{max-width:900px;margin:24px auto;padding:0 16px 48px}
+.panel{display:none;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 10px #0001}
+.panel.active{display:block}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+input,select{padding:10px;border:1px solid #c9d2e0;border-radius:8px;font-size:15px}
+button{background:#123a6d;color:#fff;border:0;padding:11px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+button:hover{background:#1d5296}.msg{grid-column:1/-1;min-height:20px}
+.card{border:1px solid #dfe6f2;border-radius:10px;padding:14px;margin:12px 0}
+.card button{margin:6px 6px 0 0;padding:8px 12px}
+.badge{background:#e8f0fe;color:#123a6d;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+pre{background:#0f1c2e;color:#cfe6ff;padding:16px;border-radius:10px;overflow:auto}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:20px auto 0;padding:0 16px}
+.how div{background:#fff;border:1px solid #dfe6f2;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.how span{color:#5a6a80;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f5f7fb;border:1px solid #dfe6f2;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.stat b{font-size:17px;color:#123a6d;word-break:break-word}.stat span{font-size:12px;color:#5a6a80;text-transform:uppercase;letter-spacing:.04em}
+footer{text-align:center;color:#5a6a80;font-size:13px;padding:0 16px 32px}
+footer a{color:#123a6d}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb020;outline-offset:1px}
+@media(max-width:640px){.how{grid-template-columns:1fr 1fr}}
